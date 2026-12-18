@@ -406,10 +406,9 @@
       display: flex; align-items: center; justify-content: space-between; gap: 24px;
       height: 76px;
     }
-    .brand { display: inline-flex; align-items: baseline; gap: 14px; color: var(--ink); }
-    .brand-en {
-      font-family: var(--display); font-weight: 500; font-size: 1.45rem;
-      letter-spacing: 0.08em; line-height: 1;
+    .brand { display: inline-flex; align-items: center; gap: 14px; color: var(--ink); }
+    .brand-logo {
+      display: block; height: 24px; width: auto; max-width: 100%; flex: none;
     }
     .brand-ko {
       font-size: 0.66rem; font-weight: 400; letter-spacing: 0.34em; color: var(--muted); white-space: nowrap;
@@ -455,10 +454,8 @@
       font-size: 0.7rem; letter-spacing: 0.22em; text-transform: uppercase; color: var(--muted);
     }
     .hero-title { margin: clamp(44px, 6vw, 84px) 0 0; font-weight: 400; }
-    .hero-en {
-      display: block; font-family: var(--display); font-weight: 400;
-      font-size: clamp(3rem, 11.4vw, 10.2rem); line-height: 0.96; letter-spacing: -0.015em;
-      color: var(--ink);
+    .hero-logo {
+      display: block; width: min(100%, 50rem); height: auto; max-width: 100%;
     }
     .hero-ko {
       display: block; margin-top: clamp(18px, 2.2vw, 30px);
@@ -674,12 +671,12 @@
       body { font-size: 15.5px; }
       .header-inner { height: 62px; gap: 12px; }
       .brand { gap: 8px; }
-      .brand-en { font-size: 1.15rem; }
+      .brand-logo { height: 19px; }
       .brand-ko { font-size: 0.56rem; letter-spacing: 0.2em; }
       .btn-sm { padding: 10px 14px; font-size: 0.68rem; letter-spacing: 0.06em; }
       .hero-kicker { font-size: 0.6rem; letter-spacing: 0.13em; padding-bottom: 14px; }
       .hero-title { margin-top: 36px; }
-      .hero-en { font-size: clamp(2.75rem, 14vw, 5rem); }
+      .hero-logo { width: 100%; }
       .hero-ko { letter-spacing: 0.34em; }
       .hero-body { margin-top: 40px; gap: 36px; }
       .hero-lead { font-size: 1.42rem; }
@@ -711,7 +708,7 @@
   <header class="site-header">
     <div class="wrap header-inner">
       <a class="brand" href="#top" aria-label="누아티크 홈으로">
-        <span class="brand-en">Nu:ATIQUE</span>
+        <img class="brand-logo" src="logo-dark.png" alt="Nu:ATIQUE" width="1589" height="279">
         <span class="brand-ko">누아티크</span>
       </a>
       <nav class="site-nav" aria-label="주요 메뉴">
@@ -735,7 +732,7 @@
           <span aria-hidden="true">Sannam-dong, Changwon</span>
         </div>
         <h1 class="hero-title" id="hero-title">
-          <span class="hero-en">Nu:ATIQUE</span>
+          <img class="hero-logo" src="logo-dark.png" alt="Nu:ATIQUE" width="1589" height="279" fetchpriority="high">
           <span class="hero-ko">누아티크</span>
         </h1>
         <div class="hero-body">
