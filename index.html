@@ -573,13 +573,13 @@
       font-family: var(--serif); font-weight: 500; font-size: clamp(1.72rem, 3vw, 2.5rem);
       line-height: 1.32; letter-spacing: -0.025em; color: var(--ink); word-break: keep-all;
     }
-    .sec-head p { margin: 16px auto 0; max-width: 44ch; font-size: 0.92rem; line-height: 1.85; color: var(--muted); word-break: keep-all; }
+    .sec-head p:not(.eyebrow) { margin: 16px auto 0; max-width: 44ch; font-size: 0.92rem; line-height: 1.85; color: var(--muted); word-break: keep-all; }
 
     /* ---------- About ---------- */
     .about-grid { display: grid; grid-template-columns: minmax(0, 0.86fr) minmax(0, 1.14fr); gap: clamp(36px, 6vw, 92px); align-items: start; }
     .about-media { position: sticky; top: 104px; min-width: 0; }
     .about-figure { margin: 0; position: relative; overflow: hidden; background: var(--bg-deep); }
-    .about-figure img { display: block; width: 100%; aspect-ratio: 4 / 5; object-fit: cover; object-position: 56% 50%; }
+    .about-figure img { display: block; width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: cover; object-position: 56% 50%; }
     .about-figure::after { content: ""; position: absolute; inset: 14px; border: 1px solid rgba(243, 240, 234, 0.3); pointer-events: none; }
     .about-caption {
       margin-top: 16px; display: flex; justify-content: space-between; align-items: baseline; gap: 12px;
