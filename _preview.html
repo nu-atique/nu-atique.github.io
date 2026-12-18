@@ -2,11 +2,14 @@
 <html lang="ko"><head><meta charset="utf-8"><title>preview</title>
 <style>
   html,body{margin:0;padding:0;background:#2a2a2c;overflow:hidden}
-  iframe{display:block;border:0;position:absolute;top:0}
-  #desk{left:0;width:1280px;height:900px;background:#000}
-  #mob{left:1310px;width:390px;height:844px;background:#000}
+  .frame{position:absolute;top:0;overflow:hidden;background:#000}
+  #desk-wrap{left:0;width:1280px;height:900px}
+  #mob-wrap{left:1310px;width:390px;height:844px}
+  .frame iframe{display:block;border:0;height:100%}
+  #desk{width:1296px}
+  #mob{width:406px}
 </style></head>
 <body>
-<iframe id="desk" src="https://jooddo.github.io/?p=1" title="desktop 1280"></iframe>
-<iframe id="mob" src="https://jooddo.github.io/?p=2" title="mobile 390"></iframe>
+<div class="frame" id="desk-wrap"><iframe id="desk" src="https://jooddo.github.io/?p=1" title="desktop 1280"></iframe></div>
+<div class="frame" id="mob-wrap"><iframe id="mob" src="https://jooddo.github.io/?p=2" title="mobile 390"></iframe></div>
 </body></html>
