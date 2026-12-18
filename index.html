@@ -10,7 +10,7 @@
   <meta name="author" content="누아티크 (Nu:ATIQUE)">
   <meta name="keywords" content="누아티크, 누아티크 상남, Nu:ATIQUE, 창원 미용실, 상남동 미용실, 창원 헤어스튜디오, 상남동 헤어살롱, 1:1 단독시술, 레이어드컷, 레이어드펌, 빌드펌, C컬펌, 히피펌, 볼륨매직, 복구매직, 시스루펌, 아이롱펌, 애즈펌, 다운펌, 매직, 염색, 클리닉">
   <link rel="canonical" href="https://jooddo.github.io/">
-  <meta name="theme-color" content="#faf7f1">
+  <meta name="theme-color" content="#F8F7F4">
   <meta name="geo.region" content="KR-48">
   <meta name="geo.placename" content="경상남도 창원시 성산구 단정로 22 더센텀 3층">
   <meta name="geo.position" content="35.21990;128.68292">
@@ -36,7 +36,7 @@
   <link rel="apple-touch-icon" href="apple-touch-icon.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;700&family=Noto+Serif+KR:wght@400;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;0,6..96,500;1,6..96,400&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,400&family=Noto+Sans+KR:wght@300;400;500;600&family=Noto+Serif+KR:wght@300;400;500;600&display=swap" rel="stylesheet">
 
   <script type="application/ld+json">
 {
@@ -383,45 +383,47 @@
 
   <style>
     :root {
-      --bg: #faf7f1;
-      --surface: #ffffff;
-      --surface-soft: #f5efe5;
-      --ink: #1e1c19;
-      --text: #2f2b26;
-      --muted: #655f56;
-      --line: #e7dfd2;
-      --accent: #8a6a3c;
-      --accent-dark: #6d5230;
-      --accent-soft: #f1e7d5;
-      --dark: #211e1a;
-      --radius: 18px;
-      --shadow: 0 14px 34px rgba(33, 28, 20, 0.08);
+      --bg: #F8F7F4;
+      --bg-deep: #F1EFEA;
+      --ink: #141413;
+      --ink-soft: #3B3A37;
+      --muted: #77746D;
+      --line: rgba(20, 20, 19, 0.12);
+      --line-strong: rgba(20, 20, 19, 0.28);
+      --line-light: rgba(248, 247, 244, 0.18);
+      --display: "Bodoni Moda", "Cormorant Garamond", "Noto Serif KR", Georgia, "Times New Roman", serif;
+      --latin: "Cormorant Garamond", "Bodoni Moda", Georgia, "Times New Roman", serif;
       --serif: "Noto Serif KR", "Nanum Myeongjo", Georgia, "Times New Roman", serif;
       --sans: "Noto Sans KR", -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Malgun Gothic", "Segoe UI", sans-serif;
+      --gutter: clamp(20px, 4.5vw, 64px);
+      --ease: cubic-bezier(0.22, 1, 0.36, 1);
     }
     *, *::before, *::after { box-sizing: border-box; }
     html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
     body {
       margin: 0;
       background: var(--bg);
-      color: var(--text);
+      color: var(--ink-soft);
       font-family: var(--sans);
-      font-size: 17px;
-      line-height: 1.75;
+      font-size: 16px;
+      font-weight: 400;
+      line-height: 1.8;
+      letter-spacing: -0.005em;
       word-break: keep-all;
       overflow-wrap: break-word;
       -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility;
     }
     img, iframe { max-width: 100%; }
-    a { color: var(--accent-dark); text-decoration: none; }
-    a:hover { text-decoration: underline; }
-    :focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; border-radius: 6px; }
+    a { color: var(--ink); text-decoration: none; }
+    ::selection { background: var(--ink); color: var(--bg); }
+    :focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
     .skip-link {
       position: absolute; left: -9999px; top: 0; z-index: 100;
-      background: var(--dark); color: #fff; padding: 12px 20px; border-radius: 0 0 10px 0;
+      background: var(--ink); color: var(--bg); padding: 12px 20px; font-size: 0.82rem; letter-spacing: 0.08em;
     }
     .skip-link:focus { left: 0; }
-    .wrap { width: min(1120px, 100% - 40px); margin: 0 auto; }
+    .wrap { width: min(1280px, calc(100% - 2 * var(--gutter))); margin-inline: auto; }
     .sr-only {
       position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
       overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0;
@@ -430,243 +432,327 @@
     /* Header */
     .site-header {
       position: sticky; top: 0; z-index: 50;
-      background: rgba(250, 247, 241, 0.9);
-      backdrop-filter: saturate(150%) blur(10px);
-      border-bottom: 1px solid rgba(231, 223, 210, 0.8);
+      background: rgba(248, 247, 244, 0.9);
+      -webkit-backdrop-filter: saturate(120%) blur(14px);
+      backdrop-filter: saturate(120%) blur(14px);
+      border-bottom: 1px solid var(--line);
     }
     .header-inner {
-      display: flex; align-items: center; justify-content: space-between; gap: 20px;
-      padding: 14px 0;
+      display: flex; align-items: center; justify-content: space-between; gap: 24px;
+      height: 76px;
     }
-    .brand { display: inline-flex; flex-direction: column; line-height: 1.15; color: var(--ink); }
-    .brand:hover { text-decoration: none; }
+    .brand { display: inline-flex; align-items: baseline; gap: 14px; color: var(--ink); }
     .brand-en {
-      font-family: var(--serif); font-weight: 700; font-size: 1.35rem; letter-spacing: 0.06em;
+      font-family: var(--display); font-weight: 500; font-size: 1.45rem;
+      letter-spacing: 0.08em; line-height: 1;
     }
-    .brand-ko { font-size: 0.78rem; letter-spacing: 0.28em; color: var(--muted); margin-top: 3px; }
-    .site-nav ul { display: flex; gap: 26px; list-style: none; margin: 0; padding: 0; }
-    .site-nav a { color: var(--text); font-size: 0.95rem; font-weight: 500; }
-    .site-nav a:hover { color: var(--accent-dark); text-decoration: none; }
+    .brand-ko {
+      font-size: 0.66rem; font-weight: 400; letter-spacing: 0.34em; color: var(--muted); white-space: nowrap;
+    }
+    .site-nav ul { display: flex; gap: clamp(18px, 2.4vw, 36px); list-style: none; margin: 0; padding: 0; }
+    .site-nav a {
+      position: relative; display: inline-block; padding: 6px 0;
+      font-size: 0.8rem; font-weight: 400; letter-spacing: 0.08em; color: var(--ink-soft);
+    }
+    .site-nav a::after {
+      content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 1px;
+      background: var(--ink); transform: scaleX(0); transform-origin: left;
+      transition: transform 0.4s var(--ease);
+    }
+    .site-nav a:hover { color: var(--ink); }
+    .site-nav a:hover::after { transform: scaleX(1); }
+
+    /* Buttons */
     .btn {
       display: inline-flex; align-items: center; justify-content: center; gap: 8px;
-      padding: 13px 24px; border-radius: 999px; font-weight: 700; font-size: 0.98rem;
-      border: 1px solid transparent; cursor: pointer; text-align: center; line-height: 1.3;
-      transition: transform 0.15s ease, background-color 0.15s ease, box-shadow 0.15s ease;
+      padding: 15px 28px; border: 1px solid transparent; border-radius: 0;
+      font-family: var(--sans); font-size: 0.82rem; font-weight: 500; letter-spacing: 0.1em;
+      line-height: 1.2; text-align: center; cursor: pointer; white-space: nowrap;
+      transition: background-color 0.3s var(--ease), color 0.3s var(--ease), border-color 0.3s var(--ease);
     }
-    .btn:hover { text-decoration: none; transform: translateY(-1px); }
-    .btn-primary { background: var(--dark); color: #fff; box-shadow: 0 8px 20px rgba(33, 30, 26, 0.22); }
-    .btn-primary:hover { background: #000; }
-    .btn-outline { background: transparent; color: var(--ink); border-color: #cbbca4; }
-    .btn-outline:hover { background: var(--surface); }
-    .btn-accent { background: var(--accent); color: #fff; }
-    .btn-accent:hover { background: var(--accent-dark); }
-    .btn-sm { padding: 10px 18px; font-size: 0.9rem; }
+    .btn:hover { text-decoration: none; }
+    .btn-dark { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+    .btn-dark:hover { background: #2A2927; border-color: #2A2927; }
+    .btn-line { background: transparent; color: var(--ink); border-color: var(--line-strong); }
+    .btn-line:hover { border-color: var(--ink); background: rgba(20, 20, 19, 0.03); }
+    .btn-light { background: var(--bg); color: var(--ink); border-color: var(--bg); }
+    .btn-light:hover { background: #FFFFFF; border-color: #FFFFFF; }
+    .btn-ghost-light { background: transparent; color: var(--bg); border-color: var(--line-light); }
+    .btn-ghost-light:hover { border-color: rgba(248, 247, 244, 0.62); }
+    .btn-sm { padding: 11px 20px; font-size: 0.74rem; }
+    .btn-lg { padding: 17px 32px; }
 
     /* Hero */
-    .hero {
-      position: relative; overflow: hidden;
-      padding: 92px 0 70px;
-      background:
-        radial-gradient(900px 420px at 85% -5%, rgba(196, 165, 116, 0.22), transparent 60%),
-        radial-gradient(700px 380px at 8% 30%, rgba(231, 216, 193, 0.55), transparent 65%);
-      text-align: center;
+    .hero { padding: clamp(44px, 5.5vw, 72px) 0 clamp(64px, 8vw, 112px); }
+    .hero-kicker {
+      display: flex; justify-content: space-between; align-items: baseline; gap: 12px 24px; flex-wrap: wrap;
+      padding-bottom: 18px; border-bottom: 1px solid var(--line);
+      font-size: 0.7rem; letter-spacing: 0.22em; text-transform: uppercase; color: var(--muted);
     }
-    .eyebrow {
-      display: inline-block; font-size: 0.82rem; letter-spacing: 0.24em; font-weight: 500;
-      color: var(--accent-dark); text-transform: uppercase; margin: 0 0 20px;
+    .hero-title { margin: clamp(44px, 6vw, 84px) 0 0; font-weight: 400; }
+    .hero-en {
+      display: block; font-family: var(--display); font-weight: 400;
+      font-size: clamp(3rem, 11.4vw, 10.2rem); line-height: 0.96; letter-spacing: -0.015em;
+      color: var(--ink);
     }
-    .hero h1 {
-      font-family: var(--serif); font-weight: 700; color: var(--ink);
-      font-size: clamp(2.1rem, 5.2vw, 3.6rem); line-height: 1.25; margin: 0 0 10px;
-      letter-spacing: -0.01em;
+    .hero-ko {
+      display: block; margin-top: clamp(18px, 2.2vw, 30px);
+      font-family: var(--serif); font-weight: 400;
+      font-size: clamp(1rem, 1.6vw, 1.3rem); letter-spacing: 0.42em; color: var(--ink);
     }
-    .hero h1 .en {
-      display: block; font-size: clamp(1.05rem, 2.4vw, 1.5rem); letter-spacing: 0.34em;
-      color: var(--accent); font-weight: 600; margin-top: 14px;
+    .hero-body {
+      display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(300px, 0.65fr);
+      gap: clamp(32px, 6vw, 88px); align-items: end;
+      margin-top: clamp(48px, 7vw, 96px);
     }
+    .hero-copy { min-width: 0; }
     .hero-lead {
-      font-family: var(--serif); font-size: clamp(1.12rem, 2.4vw, 1.5rem);
-      color: var(--ink); margin: 26px auto 10px; max-width: 34ch; line-height: 1.65;
+      margin: 0 0 24px; max-width: 20em;
+      font-family: var(--serif); font-weight: 400;
+      font-size: clamp(1.48rem, 2.9vw, 2.35rem); line-height: 1.55; letter-spacing: -0.025em;
+      color: var(--ink); text-wrap: balance; word-break: keep-all;
     }
-    .hero-sub { color: var(--muted); margin: 0 auto 34px; max-width: 46ch; font-size: 1rem; }
-    .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; }
-    .hero-links {
-      display: flex; flex-wrap: wrap; gap: 10px 22px; justify-content: center;
-      margin-top: 26px; font-size: 0.93rem;
+    .hero-sub {
+      margin: 0; max-width: 46ch;
+      font-size: 0.93rem; line-height: 1.9; color: var(--muted); word-break: keep-all;
     }
-    .hero-links a { color: var(--muted); border-bottom: 1px solid #d9cdb8; padding-bottom: 2px; }
-    .hero-links a:hover { color: var(--accent-dark); text-decoration: none; border-color: var(--accent); }
+    .hero-side { min-width: 0; border-top: 1px solid var(--line-strong); padding-top: 20px; }
+    .hero-info { margin: 0 0 24px; }
+    .hero-info div {
+      display: flex; justify-content: space-between; align-items: baseline; gap: 16px;
+      padding: 11px 0; border-bottom: 1px solid var(--line);
+    }
+    .hero-info dt {
+      margin: 0; font-size: 0.66rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--muted);
+    }
+    .hero-info dd {
+      margin: 0; font-family: var(--serif); font-size: 0.95rem; color: var(--ink); text-align: right; white-space: nowrap;
+    }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 10px; }
+    .hero-links { display: flex; flex-wrap: wrap; gap: 8px 20px; margin-top: 22px; font-size: 0.76rem; letter-spacing: 0.06em; }
+    .hero-links a {
+      color: var(--muted); padding-bottom: 2px; border-bottom: 1px solid transparent;
+      transition: color 0.25s var(--ease), border-color 0.25s var(--ease);
+    }
+    .hero-links a:hover { color: var(--ink); border-bottom-color: var(--ink); }
 
     /* Facts strip */
-    .facts { padding: 0 0 8px; }
     .facts-grid {
-      display: grid; grid-template-columns: repeat(5, 1fr); gap: 1px;
-      background: var(--line); border: 1px solid var(--line); border-radius: var(--radius);
-      overflow: hidden; box-shadow: var(--shadow);
+      display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 1px;
+      background: var(--line); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line);
     }
-    .fact { background: var(--surface); padding: 22px 16px; text-align: center; }
-    .fact strong { display: block; font-family: var(--serif); font-size: 1.08rem; color: var(--ink); margin-bottom: 4px; }
-    .fact span { font-size: 0.84rem; color: var(--muted); line-height: 1.5; display: block; }
+    .fact { background: var(--bg); padding: clamp(20px, 2.2vw, 30px) clamp(14px, 2vw, 26px); }
+    .fact:first-child { padding-left: 0; }
+    .fact:last-child { padding-right: 0; }
+    .fact strong {
+      display: block; margin-bottom: 8px;
+      font-family: var(--serif); font-weight: 500; font-size: 1.02rem; letter-spacing: -0.01em; color: var(--ink);
+    }
+    .fact span { display: block; font-size: 0.8rem; line-height: 1.65; color: var(--muted); word-break: keep-all; }
 
     /* Sections */
-    section { padding: 78px 0 0; }
-    .section-head { max-width: 720px; margin: 0 0 34px; }
-    .section-head .label {
-      display: block; font-size: 0.78rem; letter-spacing: 0.24em; color: var(--accent);
-      font-weight: 700; margin-bottom: 10px; text-transform: uppercase;
+    .section { padding: clamp(72px, 9vw, 128px) 0 0; }
+    .section > .wrap { border-top: 1px solid var(--line-strong); padding-top: clamp(24px, 3vw, 36px); }
+    .layout {
+      display: grid; grid-template-columns: minmax(160px, 220px) minmax(0, 1fr);
+      column-gap: clamp(28px, 5vw, 88px); align-items: start;
     }
+    .section-head { position: sticky; top: 112px; align-self: start; }
+    .section-num { display: block; font-family: var(--latin); font-size: 0.95rem; letter-spacing: 0.1em; color: var(--muted); line-height: 1; }
+    .section-label { display: block; margin-top: 12px; font-size: 0.68rem; letter-spacing: 0.22em; text-transform: uppercase; color: var(--muted); }
     .section-head h2 {
-      font-family: var(--serif); font-weight: 700; font-size: clamp(1.6rem, 3.4vw, 2.2rem);
-      color: var(--ink); margin: 0 0 10px; line-height: 1.35;
+      margin: 18px 0 0;
+      font-family: var(--serif); font-weight: 500; font-size: clamp(1.65rem, 2.8vw, 2.3rem);
+      line-height: 1.32; letter-spacing: -0.025em; color: var(--ink); word-break: keep-all;
     }
-    .section-head p { margin: 0; color: var(--muted); }
+    .section-head p { margin: 14px 0 0; max-width: 30ch; font-size: 0.88rem; line-height: 1.8; color: var(--muted); word-break: keep-all; }
+    .section-content { min-width: 0; }
 
-    /* Intro */
-    .intro-card {
-      background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius);
-      box-shadow: var(--shadow); padding: clamp(26px, 4.5vw, 56px);
+    /* About */
+    .intro-lead {
+      margin: 0 0 16px;
+      font-family: var(--serif); font-weight: 400;
+      font-size: clamp(1.5rem, 2.7vw, 2.2rem); line-height: 1.55; letter-spacing: -0.025em;
+      color: var(--ink); word-break: keep-all; text-wrap: balance;
     }
-    .intro-card .intro-lead {
-      font-family: var(--serif); font-size: clamp(1.25rem, 2.6vw, 1.7rem); line-height: 1.6;
-      color: var(--ink); margin: 0 0 6px; font-weight: 600;
+    .intro-signature {
+      margin: 0 0 3.4em;
+      font-family: var(--latin); font-size: 0.95rem; letter-spacing: 0.22em; text-transform: uppercase; color: var(--muted);
     }
-    .intro-card p { margin: 0 0 1.15em; }
-    .intro-card .intro-signature {
-      font-family: var(--serif); letter-spacing: 0.12em; color: var(--accent-dark);
-      font-weight: 600; font-size: 1.02rem; margin: 0 0 1.6em;
+    .intro-article p {
+      margin: 0 0 1.15em; max-width: 68ch;
+      font-size: 0.98rem; line-height: 1.95; color: var(--ink-soft); word-break: keep-all;
     }
-    .intro-card .intro-heading {
-      font-family: var(--serif); font-size: clamp(1.15rem, 2.2vw, 1.35rem); color: var(--accent-dark);
-      margin: 2.4em 0 0.9em; padding-top: 1.4em; border-top: 1px solid var(--line);
-      line-height: 1.5; letter-spacing: -0.01em;
+    .intro-heading {
+      margin: 3.3em 0 1.25em; padding-top: 1.6em; border-top: 1px solid var(--line);
+      font-family: var(--serif); font-weight: 500;
+      font-size: clamp(1.1rem, 1.6vw, 1.3rem); line-height: 1.55; letter-spacing: -0.015em;
+      color: var(--ink); word-break: keep-all;
     }
-    .intro-card .intro-heading:first-of-type { border-top: 0; }
-    .intro-card > p:last-child { margin-bottom: 0; }
+    .intro-article p:last-child { margin-bottom: 0; }
 
     /* Price table */
-    .price-card {
-      background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius);
-      box-shadow: var(--shadow); overflow: hidden;
-    }
-    table.menu { width: 100%; border-collapse: collapse; font-size: 1rem; }
-    table.menu th, table.menu td { padding: 17px 26px; text-align: left; border-bottom: 1px solid var(--line); }
+    table.menu { width: 100%; border-collapse: collapse; }
     table.menu thead th {
-      background: var(--accent-soft); color: var(--ink); font-family: var(--serif);
-      font-size: 0.95rem; letter-spacing: 0.06em; font-weight: 600;
+      padding: 0 0 14px; border-bottom: 1px solid var(--line-strong);
+      font-family: var(--sans); font-size: 0.66rem; font-weight: 500; letter-spacing: 0.2em; text-transform: uppercase;
+      color: var(--muted); text-align: left;
     }
-    table.menu tbody th { font-weight: 500; color: var(--text); }
-    table.menu td.price { text-align: right; font-variant-numeric: tabular-nums; font-weight: 700; color: var(--ink); white-space: nowrap; }
-    table.menu tbody tr:last-child th, table.menu tbody tr:last-child td { border-bottom: 0; }
-    table.menu tbody tr:hover { background: #fdfbf7; }
-    .price-note { margin: 14px 4px 0; font-size: 0.88rem; color: var(--muted); }
+    table.menu tbody th {
+      padding: 21px 16px 21px 0; border-bottom: 1px solid var(--line);
+      font-family: var(--serif); font-weight: 400; font-size: 1.08rem; letter-spacing: -0.01em;
+      color: var(--ink); text-align: left; word-break: keep-all;
+    }
+    table.menu td.price {
+      padding: 21px 0; border-bottom: 1px solid var(--line); text-align: right; white-space: nowrap;
+      font-family: var(--latin); font-weight: 500; font-size: 1.32rem; letter-spacing: 0.01em;
+      font-variant-numeric: tabular-nums lining-nums; color: var(--ink);
+    }
+    table.menu tbody tr:last-child th, table.menu tbody tr:last-child td { border-bottom: 1px solid var(--line-strong); }
+    table.menu tbody tr { transition: background-color 0.25s var(--ease); }
+    table.menu tbody tr:hover { background: rgba(20, 20, 19, 0.025); }
+    .price-note { margin: 20px 0 0; font-size: 0.8rem; line-height: 1.8; color: var(--muted); word-break: keep-all; }
 
     /* Designers */
-    .designer-grid { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(5, 1fr); gap: 16px; }
-    .designer-card {
-      background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius);
-      padding: 28px 14px 24px; text-align: center; box-shadow: 0 6px 18px rgba(33, 28, 20, 0.05);
+    .designer-grid {
+      list-style: none; margin: 0; padding: 0;
+      display: grid; grid-template-columns: repeat(5, minmax(0, 1fr));
+      column-gap: clamp(14px, 2vw, 28px); row-gap: 0;
     }
-    .designer-card .monogram {
-      display: inline-flex; align-items: center; justify-content: center;
-      width: 64px; height: 64px; border-radius: 50%;
-      background: var(--accent-soft); color: var(--accent-dark);
-      font-family: var(--serif); font-size: 1.5rem; font-weight: 700; margin-bottom: 14px;
+    .designer-item { min-width: 0; border-top: 1px solid var(--line-strong); padding: 18px 0 30px; }
+    .designer-item .num { display: block; font-family: var(--latin); font-size: 0.9rem; letter-spacing: 0.1em; color: var(--muted); line-height: 1; }
+    .designer-item strong {
+      display: block; margin-top: clamp(30px, 4vw, 56px);
+      font-family: var(--serif); font-weight: 500; font-size: clamp(1.5rem, 2.2vw, 1.95rem);
+      line-height: 1.2; letter-spacing: -0.02em; color: var(--ink);
     }
-    .designer-card strong { display: block; font-family: var(--serif); font-size: 1.2rem; color: var(--ink); }
-    .designer-card .role { display: block; margin-top: 4px; font-size: 0.88rem; color: var(--muted); }
+    .designer-item .role { display: block; margin-top: 10px; font-size: 0.72rem; letter-spacing: 0.18em; color: var(--muted); }
 
     /* Amenities */
-    .amenity-card {
-      background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius);
-      box-shadow: var(--shadow); padding: clamp(22px, 3vw, 40px);
+    .amenity-list {
+      list-style: none; margin: 0; padding: 0;
+      display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      column-gap: clamp(28px, 4vw, 56px);
+      border-bottom: 1px solid var(--line);
     }
-    .amenity-list { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 12px 28px; }
-    .amenity-list li { display: flex; gap: 12px; align-items: flex-start; font-size: 1rem; }
-    .amenity-list .check {
-      flex: 0 0 26px; width: 26px; height: 26px; border-radius: 50%;
-      background: var(--accent-soft); color: var(--accent-dark);
-      display: inline-flex; align-items: center; justify-content: center;
-      font-size: 0.82rem; font-weight: 700; margin-top: 3px;
+    .amenity-list li {
+      display: grid; grid-template-columns: 34px minmax(0, 1fr); align-items: baseline; gap: 8px;
+      padding: 17px 0; border-top: 1px solid var(--line);
+      font-size: 0.95rem; line-height: 1.65; color: var(--ink-soft); word-break: keep-all;
     }
+    .amenity-list .num { font-family: var(--latin); font-size: 0.85rem; letter-spacing: 0.08em; color: var(--muted); }
 
     /* Location */
-    .location-grid { display: grid; grid-template-columns: 1.05fr 1fr; gap: 22px; align-items: stretch; }
-    .info-card {
-      background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius);
-      box-shadow: var(--shadow); padding: clamp(22px, 3vw, 40px);
+    .location-grid {
+      display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr);
+      gap: clamp(32px, 5vw, 64px); align-items: start;
     }
-    .info-list { display: grid; grid-template-columns: 96px 1fr; gap: 14px 16px; margin: 0 0 24px; }
-    .info-list dt { color: var(--muted); font-size: 0.9rem; font-weight: 500; padding-top: 2px; }
-    .info-list dd { margin: 0; color: var(--text); }
-    .info-list dd small { display: block; color: var(--muted); font-size: 0.88rem; }
+    .info-list { margin: 0 0 30px; display: grid; grid-template-columns: 110px minmax(0, 1fr); }
+    .info-list dt, .info-list dd { margin: 0; padding: 16px 0; border-top: 1px solid var(--line); }
+    .info-list dt { padding-top: 19px; font-size: 0.7rem; letter-spacing: 0.14em; color: var(--muted); }
+    .info-list dd { color: var(--ink); font-size: 0.95rem; line-height: 1.7; word-break: keep-all; }
+    .info-list dd small { display: block; margin-top: 4px; font-size: 0.82rem; color: var(--muted); }
+    .info-list a { color: var(--ink); border-bottom: 1px solid var(--line-strong); padding-bottom: 1px; transition: border-color 0.25s var(--ease); }
+    .info-list a:hover { border-bottom-color: var(--ink); }
+    .info-list dt:last-of-type, .info-list dd:last-of-type { border-bottom: 1px solid var(--line); }
     .info-actions { display: flex; flex-wrap: wrap; gap: 10px; }
-    .map-card {
-      border-radius: var(--radius); overflow: hidden; border: 1px solid var(--line);
-      box-shadow: var(--shadow); background: var(--surface); display: flex; flex-direction: column; min-height: 360px;
-    }
-    .map-card iframe { border: 0; width: 100%; flex: 1 1 auto; min-height: 320px; }
-    .map-card .map-links {
-      display: flex; flex-wrap: wrap; gap: 8px 16px; padding: 12px 16px; font-size: 0.88rem;
-      border-top: 1px solid var(--line); background: var(--surface-soft);
-    }
+    .map-frame { border: 1px solid var(--line); overflow: hidden; background: var(--bg-deep); }
+    .map-frame iframe { display: block; width: 100%; height: clamp(320px, 36vw, 460px); border: 0; filter: grayscale(0.92) contrast(0.95); }
+    .map-links { display: flex; flex-wrap: wrap; gap: 8px 22px; margin-top: 14px; font-size: 0.8rem; }
+    .map-links a { color: var(--muted); border-bottom: 1px solid var(--line-strong); padding-bottom: 2px; transition: color 0.25s var(--ease), border-color 0.25s var(--ease); }
+    .map-links a:hover { color: var(--ink); border-bottom-color: var(--ink); }
 
     /* FAQ */
-    .faq-list { display: grid; gap: 12px; }
+    .faq-list { border-bottom: 1px solid var(--line); }
     .faq-item {
-      background: var(--surface); border: 1px solid var(--line); border-radius: 14px;
-      padding: 20px 24px;
+      display: grid; grid-template-columns: clamp(44px, 5vw, 64px) minmax(0, 1fr);
+      column-gap: clamp(10px, 2vw, 20px);
+      padding: clamp(22px, 2.6vw, 30px) 0; border-top: 1px solid var(--line);
     }
-    .faq-q { margin: 0 0 6px; font-size: 1.02rem; font-weight: 700; color: var(--ink); line-height: 1.55; }
-    .faq-q::before { content: "Q. "; color: var(--accent); font-family: var(--serif); }
-    .faq-a { margin: 0; color: var(--text); font-size: 0.97rem; line-height: 1.75; }
-    .faq-a::before { content: "A. "; color: var(--accent); font-weight: 700; }
+    .faq-num { padding-top: 4px; font-family: var(--latin); font-size: 0.9rem; letter-spacing: 0.08em; color: var(--muted); line-height: 1; }
+    .faq-body { min-width: 0; }
+    .faq-q {
+      margin: 0 0 8px;
+      font-family: var(--serif); font-weight: 500; font-size: clamp(1.02rem, 1.4vw, 1.16rem);
+      line-height: 1.55; letter-spacing: -0.015em; color: var(--ink); word-break: keep-all;
+    }
+    .faq-a { margin: 0; max-width: 74ch; font-size: 0.93rem; line-height: 1.85; color: var(--muted); word-break: keep-all; overflow-wrap: anywhere; }
 
-    /* CTA band */
-    .cta-band {
-      margin-top: 78px; padding: 56px 24px; text-align: center;
-      background: var(--dark); color: #f3eee6;
-      border-radius: var(--radius); box-shadow: var(--shadow);
+    /* CTA */
+    .cta { margin-top: clamp(80px, 10vw, 140px); padding: clamp(72px, 9vw, 120px) 0; background: var(--ink); color: var(--bg); }
+    .cta-inner { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 32px 48px; align-items: end; }
+    .cta-label { display: block; margin-bottom: 18px; font-size: 0.66rem; letter-spacing: 0.24em; text-transform: uppercase; color: rgba(248, 247, 244, 0.52); }
+    .cta h2 {
+      margin: 0 0 12px;
+      font-family: var(--serif); font-weight: 400; font-size: clamp(1.9rem, 4vw, 3rem);
+      line-height: 1.3; letter-spacing: -0.025em; color: var(--bg); word-break: keep-all;
     }
-    .cta-band h2 { font-family: var(--serif); font-size: clamp(1.45rem, 3vw, 2rem); margin: 0 0 10px; color: #fff; }
-    .cta-band p { margin: 0 0 26px; color: #cfc6b8; }
-    .cta-band .btn-primary { background: var(--accent); }
-    .cta-band .btn-primary:hover { background: #9c7a47; }
-    .cta-band .btn-outline { color: #fff; border-color: rgba(255, 255, 255, 0.35); }
-    .cta-band .btn-outline:hover { background: rgba(255, 255, 255, 0.08); }
-    .cta-actions { display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; }
+    .cta p { margin: 0; font-size: 0.92rem; color: rgba(248, 247, 244, 0.62); word-break: keep-all; }
+    .cta-actions { display: flex; flex-wrap: wrap; gap: 10px; }
 
     /* Footer */
-    .site-footer { margin-top: 80px; padding: 40px 0 50px; border-top: 1px solid var(--line); color: var(--muted); font-size: 0.9rem; }
-    .footer-inner { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 14px 30px; }
-    .footer-inner strong { color: var(--ink); font-family: var(--serif); letter-spacing: 0.04em; }
-    .footer-links { display: flex; flex-wrap: wrap; gap: 8px 18px; }
+    .site-footer { padding: clamp(36px, 5vw, 56px) 0 clamp(40px, 6vw, 64px); }
+    .footer-grid { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 24px 40px; align-items: start; }
+    .footer-brand { margin-bottom: 10px; font-family: var(--display); font-size: 1.3rem; letter-spacing: 0.06em; color: var(--ink); }
+    .footer-info { font-size: 0.82rem; line-height: 1.9; color: var(--muted); word-break: keep-all; }
+    .footer-info a { color: var(--ink-soft); border-bottom: 1px solid var(--line-strong); padding-bottom: 1px; }
+    .footer-links { display: flex; flex-wrap: wrap; gap: 8px 20px; font-size: 0.76rem; letter-spacing: 0.04em; }
+    .footer-links a { color: var(--muted); transition: color 0.25s var(--ease); }
+    .footer-links a:hover { color: var(--ink); }
+    .footer-copy {
+      display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px 16px;
+      margin-top: 28px; padding-top: 20px; border-top: 1px solid var(--line);
+      font-size: 0.72rem; letter-spacing: 0.06em; color: var(--muted);
+    }
 
     /* Responsive */
     @media (max-width: 960px) {
-      .facts-grid { grid-template-columns: repeat(3, 1fr); }
-      .designer-grid { grid-template-columns: repeat(3, 1fr); }
-      .location-grid { grid-template-columns: 1fr; }
       .site-nav { display: none; }
+      .hero-body { grid-template-columns: 1fr; align-items: start; gap: 40px; }
+      .hero-side { max-width: 480px; }
+      .layout { grid-template-columns: 1fr; row-gap: 36px; }
+      .section-head { position: static; }
+      .section-head p { max-width: 50ch; }
+      .facts-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+      .fact:first-child { padding-left: clamp(14px, 2vw, 26px); }
+      .fact:last-child { padding-right: clamp(14px, 2vw, 26px); }
+      .designer-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+      .location-grid { grid-template-columns: 1fr; }
+      .cta-inner { grid-template-columns: 1fr; align-items: start; }
     }
     @media (max-width: 640px) {
-      body { font-size: 16px; }
-      .wrap { width: min(1120px, 100% - 28px); }
-      .header-inner { padding: 12px 0; }
-      .brand-en { font-size: 1.18rem; }
-      .hero { padding: 64px 0 52px; }
-      .facts-grid { grid-template-columns: repeat(2, 1fr); }
-      .fact:last-child { grid-column: 1 / -1; }
-      .designer-grid { grid-template-columns: repeat(2, 1fr); }
+      body { font-size: 15.5px; }
+      .header-inner { height: 62px; gap: 12px; }
+      .brand { gap: 8px; }
+      .brand-en { font-size: 1.15rem; }
+      .brand-ko { font-size: 0.56rem; letter-spacing: 0.2em; }
+      .btn-sm { padding: 10px 14px; font-size: 0.68rem; letter-spacing: 0.06em; }
+      .hero-kicker { font-size: 0.6rem; letter-spacing: 0.13em; padding-bottom: 14px; }
+      .hero-title { margin-top: 36px; }
+      .hero-en { font-size: clamp(2.75rem, 14vw, 5rem); }
+      .hero-ko { letter-spacing: 0.34em; }
+      .hero-body { margin-top: 40px; gap: 36px; }
+      .hero-lead { font-size: 1.42rem; }
+      .hero-actions .btn { flex: 1 1 auto; padding: 15px 18px; font-size: 0.76rem; }
+      .facts-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .fact:first-child { padding-left: clamp(14px, 2vw, 26px); }
+      .fact:last-child { grid-column: 1 / -1; padding-right: clamp(14px, 2vw, 26px); }
+      .designer-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 18px; }
       .amenity-list { grid-template-columns: 1fr; }
-      .info-list { grid-template-columns: 76px 1fr; }
-      table.menu th, table.menu td { padding: 14px 16px; }
-      section { padding-top: 60px; }
-      .intro-card .intro-heading { margin-top: 1.9em; padding-top: 1.2em; }
-      .cta-band { margin-top: 60px; padding: 44px 18px; }
+      .info-list { grid-template-columns: 84px minmax(0, 1fr); }
+      .info-list dt { font-size: 0.66rem; letter-spacing: 0.08em; padding-top: 17px; }
+      .info-actions .btn { flex: 1 1 auto; padding: 14px 18px; font-size: 0.76rem; }
+      .faq-item { grid-template-columns: 32px minmax(0, 1fr); }
+      table.menu thead th { font-size: 0.6rem; }
+      table.menu tbody th { padding: 17px 12px 17px 0; font-size: 1rem; }
+      table.menu td.price { padding: 17px 0; font-size: 1.12rem; }
+      .cta-actions .btn { flex: 1 1 auto; padding: 15px 18px; font-size: 0.76rem; }
+      .footer-grid { grid-template-columns: 1fr; }
+      .footer-copy { flex-direction: column; }
     }
     @media (prefers-reduced-motion: reduce) {
       html { scroll-behavior: auto; }
-      .btn { transition: none; }
+      *, *::before, *::after { transition: none !important; }
     }
   </style>
 </head>
@@ -689,25 +775,41 @@
           <li><a href="#faq">FAQ</a></li>
         </ul>
       </nav>
-      <a class="btn btn-primary btn-sm" href="https://m.booking.naver.com/booking/13/bizes/285470" target="_blank" rel="noopener">네이버 예약</a>
+      <a class="btn btn-dark btn-sm" href="https://m.booking.naver.com/booking/13/bizes/285470" target="_blank" rel="noopener">네이버 예약</a>
     </div>
   </header>
 
   <main id="main">
     <section class="hero" id="top" aria-labelledby="hero-title">
       <div class="wrap">
-        <p class="eyebrow">창원 상남동 · 1:1 단독시술 프리미엄 헤어 스튜디오</p>
-        <h1 id="hero-title">누아티크 상남 <span class="en">Nu:ATIQUE</span></h1>
-        <p class="hero-lead">본연의 아름다움을 가장 완벽한 방법으로 완성하다.</p>
-        <p class="hero-sub">창원 상남동 맥도날드 건물 3층, 100평 규모의 프리미엄 헤어 스튜디오. 10년 이상 경력의 디자이너가 처음부터 끝까지 1:1 단독시술로 진행합니다.</p>
-        <div class="hero-actions">
-          <a class="btn btn-primary" href="https://m.booking.naver.com/booking/13/bizes/285470" target="_blank" rel="noopener">네이버 예약하기</a>
-          <a class="btn btn-outline" href="tel:+82552870888">전화 055-287-0888</a>
+        <div class="hero-kicker">
+          <span>창원 상남동 · 1:1 단독시술 프리미엄 헤어 스튜디오</span>
+          <span aria-hidden="true">Sannam-dong, Changwon</span>
         </div>
-        <div class="hero-links">
-          <a href="https://map.naver.com/p/entry/place/38668127" target="_blank" rel="noopener">네이버 지도</a>
-          <a href="http://place.map.kakao.com/1919148000" target="_blank" rel="noopener">카카오맵</a>
-          <a href="https://www.instagram.com/nu.atique" target="_blank" rel="noopener">인스타그램 @nu.atique</a>
+        <h1 class="hero-title" id="hero-title">
+          <span class="hero-en">Nu:ATIQUE</span>
+          <span class="hero-ko">누아티크 상남</span>
+        </h1>
+        <div class="hero-body">
+          <div class="hero-copy">
+            <p class="hero-lead">본연의 아름다움을 가장 완벽한 방법으로 완성하다.</p>
+            <p class="hero-sub">창원 상남동 맥도날드 건물 3층, 100평 규모의 프리미엄 헤어 스튜디오. 10년 이상 경력의 디자이너가 처음부터 끝까지 1:1 단독시술로 진행합니다.</p>
+          </div>
+          <div class="hero-side">
+            <dl class="hero-info">
+              <div><dt>Location</dt><dd>상남동 더센텀 3층</dd></div>
+              <div><dt>Hours</dt><dd>매일 10:30 – 20:30</dd></div>
+            </dl>
+            <div class="hero-actions">
+              <a class="btn btn-dark btn-lg" href="https://m.booking.naver.com/booking/13/bizes/285470" target="_blank" rel="noopener">네이버 예약하기</a>
+              <a class="btn btn-line btn-lg" href="tel:+82552870888">전화 055-287-0888</a>
+            </div>
+            <div class="hero-links">
+              <a href="https://map.naver.com/p/entry/place/38668127" target="_blank" rel="noopener">네이버 지도</a>
+              <a href="http://place.map.kakao.com/1919148000" target="_blank" rel="noopener">카카오맵</a>
+              <a href="https://www.instagram.com/nu.atique" target="_blank" rel="noopener">인스타그램 @nu.atique</a>
+            </div>
+          </div>
         </div>
       </div>
     </section>
@@ -724,249 +826,308 @@
       </div>
     </div>
 
-    <section id="about" aria-labelledby="about-title">
-      <div class="wrap">
-        <div class="section-head">
-          <span class="label">About Nu:ATIQUE</span>
+    <section class="section" id="about" aria-labelledby="about-title">
+      <div class="wrap layout">
+        <header class="section-head">
+          <span class="section-num" aria-hidden="true">01</span>
+          <span class="section-label">About Nu:ATIQUE</span>
           <h2 id="about-title">누아티크 소개</h2>
           <p>대형 살롱의 쾌적함과 1인샵의 섬세함을 하나의 공간에 담았습니다.</p>
-        </div>
-        <article class="intro-card" aria-label="누아티크 매장 소개 전문">
-        <p class="intro-lead">본연의 아름다움을 가장 완벽한 방법으로 완성하다.</p>
-        <p class="intro-signature">Nu:ATIQUE 누아티크</p>
-        <p>창원 상남동 맥도날드 건물 3층에 위치한 100평 규모의 프리미엄 헤어 스튜디오 누아티크입니다.</p>
-        <p>대형 살롱의 쾌적함과 1인샵의 섬세함을 하나의 공간에 담아 고객 한 분 한 분에게 집중하는 맞춤형 헤어 서비스를 제공합니다.</p>
-        <h3 class="intro-heading">[처음부터 끝까지, 1:1 단독시술]</h3>
-        <p>누아티크의 모든 시술은 10년 이상의 경력을 가진 디자이너가 직접 진행합니다.</p>
-        <p>첫 상담부터 샴푸, 커트, 펌, 염색, 마지막 스타일링까지 인턴이나 다른 스태프에게 시술을 맡기지 않고 담당 디자이너가 모든 과정을 책임집니다.</p>
-        <p>고객님 한 분을 위한 시간을 충분히 확보하고, 세심한 상담과 완성도 높은 시술을 통해 더욱 편안하고 만족스러운 경험을 제공합니다.</p>
-        <h3 class="intro-heading">[당신에게 가장 잘 어울리는 디자인]</h3>
-        <p>사람마다 얼굴형과 모질, 분위기, 라이프스타일이 다르기에 어울리는 헤어스타일도 달라야 합니다.</p>
-        <p>단순히 유행하는 스타일을 따라가기보다 고객님의 얼굴형, 목선, 모발의 굵기와 숱, 손상도, 평소 스타일링 습관까지 세심하게 고려합니다.</p>
-        <p>충분한 상담을 통해 본연의 매력을 살리고, 고객님만의 분위기가 자연스럽게 드러나는 헤어 디자인을 제안합니다.</p>
-        <h3 class="intro-heading">[일상 속에서, 매일이 예쁜 머리]</h3>
-        <p>미용실에서의 아름다움이 하루로 끝나지 않도록.</p>
-        <p>누아티크는 집에서도 쉽고 편하게 손질할 수 있는 헤어스타일을 추구합니다.</p>
-        <p>바쁜 아침, 오랜 시간 스타일링하지 않아도 자연스럽게 살아나는 볼륨과 부드러운 머릿결.</p>
-        <p>가볍게 털어 말리는 것만으로도 예쁜 형태가 완성될 수 있도록 커트와 펌의 균형을 세심하게 디자인합니다.</p>
-        <p>특별한 날뿐만 아니라 평범한 일상에서도 아름다움을 느낄 수 있는 머리, 그것이 누아티크가 추구하는 디자인입니다.</p>
-        <h3 class="intro-heading">[디테일의 차이가 만드는 완성도]</h3>
-        <p>창원 상남동에서 레이어드컷, 레이어드펌, 빌드펌, C컬펌, 히피펌, 볼륨매직, 복구매직 등 자연스럽고 세련된 여성 헤어스타일부터 시스루펌, 아이롱펌, 애즈펌, 다운펌 등 남성 맞춤 헤어스타일까지 다양한 디자인을 만나보실 수 있습니다.</p>
-        <p>레이어드컷은 자연스러운 층과 부드러운 실루엣을, 레이어드펌과 빌드펌은 풍성하면서도 손질하기 편한 볼륨감을, 남성 디자인펌은 두상과 얼굴형에 어울리는 균형을 중요하게 생각합니다.</p>
-        <p>모발의 건강과 시술 후 유지력까지 고려하여 고객님께 가장 적합한 시술을 안내드립니다.</p>
-        <h3 class="intro-heading">[부담 없는 방문, 가치 있는 멤버십]</h3>
-        <p>누아티크는 고객님의 선택을 존중합니다.</p>
-        <p>불필요한 시술이나 회원권 가입을 강요하지 않으며, 고객님께 필요한 시술과 관리 방법을 안내드립니다.</p>
-        <p>꾸준히 방문해 주시는 고객님들을 위한 멤버십 혜택도 마련되어 있어 필요에 따라 자유롭게 선택하실 수 있습니다.</p>
-        <p>회원권 가입 여부와 관계없이 모든 고객님께 정성을 다합니다.</p>
-        <h3 class="intro-heading">[고객 한 분에게 집중하는 예약 시스템]</h3>
-        <p>디자이너별 개별 예약 시스템을 운영하여 충분한 상담과 시술 시간을 확보하고 있습니다.</p>
-        <p>원하시는 디자이너의 예약 가능 일정은 네이버 예약을 통해 편리하게 확인하실 수 있습니다.</p>
-        <h3 class="intro-heading">[여유로운 공간, 편안한 시간]</h3>
-        <p>100평 규모의 넓고 쾌적한 공간, 여유로운 좌석 간격, 편리한 지하 대형 무료 주차장까지.</p>
-        <p>헤어스타일의 변화뿐만 아니라 머무르는 시간 자체가 편안한 경험이 될 수 있도록 공간의 가치도 중요하게 생각합니다.</p>
-        <p>창원미용실, 상남동미용실을 찾으시는 고객님께 오래도록 만족할 수 있는 디자인과 편안한 시술 경험을 선물하겠습니다.</p>
-        <p>본연의 아름다움이 일상의 아름다움으로 이어지는 곳.</p>
-        <p class="intro-signature">Nu:ATIQUE 누아티크</p>
+        </header>
+        <article class="section-content intro-article" aria-label="누아티크 매장 소개 전문">
+          <p class="intro-lead">본연의 아름다움을 가장 완벽한 방법으로 완성하다.</p>
+          <p class="intro-signature">Nu:ATIQUE 누아티크</p>
+          <p>창원 상남동 맥도날드 건물 3층에 위치한 100평 규모의 프리미엄 헤어 스튜디오 누아티크입니다.</p>
+          <p>대형 살롱의 쾌적함과 1인샵의 섬세함을 하나의 공간에 담아 고객 한 분 한 분에게 집중하는 맞춤형 헤어 서비스를 제공합니다.</p>
+          <h3 class="intro-heading">[처음부터 끝까지, 1:1 단독시술]</h3>
+          <p>누아티크의 모든 시술은 10년 이상의 경력을 가진 디자이너가 직접 진행합니다.</p>
+          <p>첫 상담부터 샴푸, 커트, 펌, 염색, 마지막 스타일링까지 인턴이나 다른 스태프에게 시술을 맡기지 않고 담당 디자이너가 모든 과정을 책임집니다.</p>
+          <p>고객님 한 분을 위한 시간을 충분히 확보하고, 세심한 상담과 완성도 높은 시술을 통해 더욱 편안하고 만족스러운 경험을 제공합니다.</p>
+          <h3 class="intro-heading">[당신에게 가장 잘 어울리는 디자인]</h3>
+          <p>사람마다 얼굴형과 모질, 분위기, 라이프스타일이 다르기에 어울리는 헤어스타일도 달라야 합니다.</p>
+          <p>단순히 유행하는 스타일을 따라가기보다 고객님의 얼굴형, 목선, 모발의 굵기와 숱, 손상도, 평소 스타일링 습관까지 세심하게 고려합니다.</p>
+          <p>충분한 상담을 통해 본연의 매력을 살리고, 고객님만의 분위기가 자연스럽게 드러나는 헤어 디자인을 제안합니다.</p>
+          <h3 class="intro-heading">[일상 속에서, 매일이 예쁜 머리]</h3>
+          <p>미용실에서의 아름다움이 하루로 끝나지 않도록.</p>
+          <p>누아티크는 집에서도 쉽고 편하게 손질할 수 있는 헤어스타일을 추구합니다.</p>
+          <p>바쁜 아침, 오랜 시간 스타일링하지 않아도 자연스럽게 살아나는 볼륨과 부드러운 머릿결.</p>
+          <p>가볍게 털어 말리는 것만으로도 예쁜 형태가 완성될 수 있도록 커트와 펌의 균형을 세심하게 디자인합니다.</p>
+          <p>특별한 날뿐만 아니라 평범한 일상에서도 아름다움을 느낄 수 있는 머리, 그것이 누아티크가 추구하는 디자인입니다.</p>
+          <h3 class="intro-heading">[디테일의 차이가 만드는 완성도]</h3>
+          <p>창원 상남동에서 레이어드컷, 레이어드펌, 빌드펌, C컬펌, 히피펌, 볼륨매직, 복구매직 등 자연스럽고 세련된 여성 헤어스타일부터 시스루펌, 아이롱펌, 애즈펌, 다운펌 등 남성 맞춤 헤어스타일까지 다양한 디자인을 만나보실 수 있습니다.</p>
+          <p>레이어드컷은 자연스러운 층과 부드러운 실루엣을, 레이어드펌과 빌드펌은 풍성하면서도 손질하기 편한 볼륨감을, 남성 디자인펌은 두상과 얼굴형에 어울리는 균형을 중요하게 생각합니다.</p>
+          <p>모발의 건강과 시술 후 유지력까지 고려하여 고객님께 가장 적합한 시술을 안내드립니다.</p>
+          <h3 class="intro-heading">[부담 없는 방문, 가치 있는 멤버십]</h3>
+          <p>누아티크는 고객님의 선택을 존중합니다.</p>
+          <p>불필요한 시술이나 회원권 가입을 강요하지 않으며, 고객님께 필요한 시술과 관리 방법을 안내드립니다.</p>
+          <p>꾸준히 방문해 주시는 고객님들을 위한 멤버십 혜택도 마련되어 있어 필요에 따라 자유롭게 선택하실 수 있습니다.</p>
+          <p>회원권 가입 여부와 관계없이 모든 고객님께 정성을 다합니다.</p>
+          <h3 class="intro-heading">[고객 한 분에게 집중하는 예약 시스템]</h3>
+          <p>디자이너별 개별 예약 시스템을 운영하여 충분한 상담과 시술 시간을 확보하고 있습니다.</p>
+          <p>원하시는 디자이너의 예약 가능 일정은 네이버 예약을 통해 편리하게 확인하실 수 있습니다.</p>
+          <h3 class="intro-heading">[여유로운 공간, 편안한 시간]</h3>
+          <p>100평 규모의 넓고 쾌적한 공간, 여유로운 좌석 간격, 편리한 지하 대형 무료 주차장까지.</p>
+          <p>헤어스타일의 변화뿐만 아니라 머무르는 시간 자체가 편안한 경험이 될 수 있도록 공간의 가치도 중요하게 생각합니다.</p>
+          <p>창원미용실, 상남동미용실을 찾으시는 고객님께 오래도록 만족할 수 있는 디자인과 편안한 시술 경험을 선물하겠습니다.</p>
+          <p>본연의 아름다움이 일상의 아름다움으로 이어지는 곳.</p>
+          <p class="intro-signature">Nu:ATIQUE 누아티크</p>
         </article>
       </div>
     </section>
 
-    <section id="price" aria-labelledby="price-title">
-      <div class="wrap">
-        <div class="section-head">
-          <span class="label">Menu &amp; Price</span>
+    <section class="section" id="price" aria-labelledby="price-title">
+      <div class="wrap layout">
+        <header class="section-head">
+          <span class="section-num" aria-hidden="true">02</span>
+          <span class="section-label">Menu &amp; Price</span>
           <h2 id="price-title">대표 시술 메뉴 및 가격</h2>
           <p>누아티크의 대표 시술 메뉴입니다. 원하시는 시술과 디자이너는 네이버 예약에서 확인하실 수 있습니다.</p>
-        </div>
-        <div class="price-card">
+        </header>
+        <div class="section-content">
           <table class="menu">
             <caption class="sr-only">누아티크 대표 시술 메뉴 및 가격표</caption>
             <thead>
               <tr><th scope="col">시술</th><th scope="col" style="text-align:right">가격</th></tr>
             </thead>
             <tbody>
-          <tr><th scope="row">남자 트랜디컷</th><td class="price">20,000원</td></tr>
-          <tr><th scope="row">여자 트랜디컷</th><td class="price">28,000원</td></tr>
-          <tr><th scope="row">남성 트랜디펌</th><td class="price">74,000원</td></tr>
-          <tr><th scope="row">여성 셋팅펌</th><td class="price">120,000원</td></tr>
-          <tr><th scope="row">남성 볼륨매직</th><td class="price">130,000원</td></tr>
-          <tr><th scope="row">여성 볼륨매직</th><td class="price">120,000원</td></tr>
-          <tr><th scope="row">남성 염색</th><td class="price">60,000원</td></tr>
-          <tr><th scope="row">여성 염색</th><td class="price">95,000원</td></tr>
-          <tr><th scope="row">뿌리염색</th><td class="price">60,000원</td></tr>
-          <tr><th scope="row">모발 클리닉</th><td class="price">60,000원</td></tr>
-          <tr><th scope="row">프리미엄 모발 클리닉</th><td class="price">100,000원</td></tr>
+              <tr><th scope="row">남자 트랜디컷</th><td class="price">20,000원</td></tr>
+              <tr><th scope="row">여자 트랜디컷</th><td class="price">28,000원</td></tr>
+              <tr><th scope="row">남성 트랜디펌</th><td class="price">74,000원</td></tr>
+              <tr><th scope="row">여성 셋팅펌</th><td class="price">120,000원</td></tr>
+              <tr><th scope="row">남성 볼륨매직</th><td class="price">130,000원</td></tr>
+              <tr><th scope="row">여성 볼륨매직</th><td class="price">120,000원</td></tr>
+              <tr><th scope="row">남성 염색</th><td class="price">60,000원</td></tr>
+              <tr><th scope="row">여성 염색</th><td class="price">95,000원</td></tr>
+              <tr><th scope="row">뿌리염색</th><td class="price">60,000원</td></tr>
+              <tr><th scope="row">모발 클리닉</th><td class="price">60,000원</td></tr>
+              <tr><th scope="row">프리미엄 모발 클리닉</th><td class="price">100,000원</td></tr>
             </tbody>
           </table>
+          <p class="price-note">※ 위 가격은 누아티크 대표 시술 메뉴 기준입니다. 자세한 상담과 예약은 네이버 예약 또는 매장 전화로 문의해 주세요.</p>
         </div>
-        <p class="price-note">※ 위 가격은 누아티크 대표 시술 메뉴 기준입니다. 자세한 상담과 예약은 네이버 예약 또는 매장 전화로 문의해 주세요.</p>
       </div>
     </section>
 
-    <section id="designers" aria-labelledby="designers-title">
-      <div class="wrap">
-        <div class="section-head">
-          <span class="label">Designers</span>
+    <section class="section" id="designers" aria-labelledby="designers-title">
+      <div class="wrap layout">
+        <header class="section-head">
+          <span class="section-num" aria-hidden="true">03</span>
+          <span class="section-label">Designers</span>
           <h2 id="designers-title">디자이너</h2>
           <p>모든 시술은 담당 디자이너가 처음부터 끝까지 직접 진행하는 1:1 단독시술입니다.</p>
-        </div>
-        <ul class="designer-grid" aria-label="누아티크 디자이너 목록">
-          <li class="designer-card"><span class="monogram" aria-hidden="true">화</span><strong>화경</strong><span class="role">대표원장</span></li>
-          <li class="designer-card"><span class="monogram" aria-hidden="true">지</span><strong>지영</strong><span class="role">점장</span></li>
-          <li class="designer-card"><span class="monogram" aria-hidden="true">다</span><strong>다솜</strong><span class="role">수석실장</span></li>
-          <li class="designer-card"><span class="monogram" aria-hidden="true">시</span><strong>시아</strong><span class="role">실장</span></li>
-          <li class="designer-card"><span class="monogram" aria-hidden="true">서</span><strong>서희</strong><span class="role">실장</span></li>
-        </ul>
-      </div>
-    </section>
-
-    <section id="amenities" aria-labelledby="amenities-title">
-      <div class="wrap">
-        <div class="section-head">
-          <span class="label">Information</span>
-          <h2 id="amenities-title">편의시설 및 이용 안내</h2>
-          <p>편안한 방문을 위해 아래 편의시설을 제공합니다.</p>
-        </div>
-        <div class="amenity-card">
-          <ul class="amenity-list">
-            <li><span class="check" aria-hidden="true">✓</span>100평 규모의 넓고 쾌적한 공간</li>
-            <li><span class="check" aria-hidden="true">✓</span>건물 내 지하 대형 무료 주차장</li>
-            <li><span class="check" aria-hidden="true">✓</span>처음부터 끝까지 1:1 단독시술</li>
-            <li><span class="check" aria-hidden="true">✓</span>회원권 가입 강요 없음</li>
-            <li><span class="check" aria-hidden="true">✓</span>반려동물 동반 가능 (리드줄 필수)</li>
-            <li><span class="check" aria-hidden="true">✓</span>무선 인터넷</li>
-            <li><span class="check" aria-hidden="true">✓</span>출입구 휠체어 이용가능</li>
-            <li><span class="check" aria-hidden="true">✓</span>장애인 주차구역</li>
+        </header>
+        <div class="section-content">
+          <ul class="designer-grid" aria-label="누아티크 디자이너 목록">
+            <li class="designer-item"><span class="num" aria-hidden="true">01</span><strong>화경</strong><span class="role">대표원장</span></li>
+            <li class="designer-item"><span class="num" aria-hidden="true">02</span><strong>지영</strong><span class="role">점장</span></li>
+            <li class="designer-item"><span class="num" aria-hidden="true">03</span><strong>다솜</strong><span class="role">수석실장</span></li>
+            <li class="designer-item"><span class="num" aria-hidden="true">04</span><strong>시아</strong><span class="role">실장</span></li>
+            <li class="designer-item"><span class="num" aria-hidden="true">05</span><strong>서희</strong><span class="role">실장</span></li>
           </ul>
         </div>
       </div>
     </section>
 
-    <section id="location" aria-labelledby="location-title">
-      <div class="wrap">
-        <div class="section-head">
-          <span class="label">Location &amp; Hours</span>
+    <section class="section" id="amenities" aria-labelledby="amenities-title">
+      <div class="wrap layout">
+        <header class="section-head">
+          <span class="section-num" aria-hidden="true">04</span>
+          <span class="section-label">Information</span>
+          <h2 id="amenities-title">편의시설 및 이용 안내</h2>
+          <p>편안한 방문을 위해 아래 편의시설을 제공합니다.</p>
+        </header>
+        <div class="section-content">
+          <ul class="amenity-list">
+            <li><span class="num" aria-hidden="true">01</span><span>100평 규모의 넓고 쾌적한 공간</span></li>
+            <li><span class="num" aria-hidden="true">02</span><span>건물 내 지하 대형 무료 주차장</span></li>
+            <li><span class="num" aria-hidden="true">03</span><span>처음부터 끝까지 1:1 단독시술</span></li>
+            <li><span class="num" aria-hidden="true">04</span><span>회원권 가입 강요 없음</span></li>
+            <li><span class="num" aria-hidden="true">05</span><span>반려동물 동반 가능 (리드줄 필수)</span></li>
+            <li><span class="num" aria-hidden="true">06</span><span>무선 인터넷</span></li>
+            <li><span class="num" aria-hidden="true">07</span><span>출입구 휠체어 이용가능</span></li>
+            <li><span class="num" aria-hidden="true">08</span><span>장애인 주차구역</span></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="location" aria-labelledby="location-title">
+      <div class="wrap layout">
+        <header class="section-head">
+          <span class="section-num" aria-hidden="true">05</span>
+          <span class="section-label">Location &amp; Hours</span>
           <h2 id="location-title">오시는 길 · 영업시간</h2>
           <p>창원 상남동 맥도날드 건물 3층, 더센텀에 위치하고 있습니다.</p>
-        </div>
-        <div class="location-grid">
-          <div class="info-card">
-            <dl class="info-list">
-              <dt>주소</dt>
-              <dd>경상남도 창원시 성산구 단정로 22 더센텀 3층<small>상남동 맥도날드 건물 3층</small></dd>
-              <dt>전화</dt>
-              <dd><a href="tel:+82552870888">055-287-0888</a></dd>
-              <dt>영업시간</dt>
-              <dd>매일 (월~일) 오전 10:30 ~ 오후 8:30</dd>
-              <dt>예약</dt>
-              <dd><a href="https://m.booking.naver.com/booking/13/bizes/285470" target="_blank" rel="noopener">네이버 예약 바로가기</a></dd>
-              <dt>지도</dt>
-              <dd>
-                <a href="https://map.naver.com/p/entry/place/38668127" target="_blank" rel="noopener">네이버 지도</a> ·
-                <a href="http://place.map.kakao.com/1919148000" target="_blank" rel="noopener">카카오맵</a>
-                <small>좌표 35.21990, 128.68292</small>
-              </dd>
-              <dt>인스타그램</dt>
-              <dd><a href="https://www.instagram.com/nu.atique" target="_blank" rel="noopener">@nu.atique</a></dd>
-            </dl>
-            <div class="info-actions">
-              <a class="btn btn-accent" href="https://m.booking.naver.com/booking/13/bizes/285470" target="_blank" rel="noopener">네이버 예약하기</a>
-              <a class="btn btn-outline" href="https://map.naver.com/p/entry/place/38668127" target="_blank" rel="noopener">네이버 지도로 보기</a>
+        </header>
+        <div class="section-content">
+          <div class="location-grid">
+            <div class="location-info">
+              <dl class="info-list">
+                <dt>주소</dt>
+                <dd>경상남도 창원시 성산구 단정로 22 더센텀 3층<small>상남동 맥도날드 건물 3층</small></dd>
+                <dt>전화</dt>
+                <dd><a href="tel:+82552870888">055-287-0888</a></dd>
+                <dt>영업시간</dt>
+                <dd>매일 (월~일) 오전 10:30 ~ 오후 8:30</dd>
+                <dt>예약</dt>
+                <dd><a href="https://m.booking.naver.com/booking/13/bizes/285470" target="_blank" rel="noopener">네이버 예약 바로가기</a></dd>
+                <dt>지도</dt>
+                <dd>
+                  <a href="https://map.naver.com/p/entry/place/38668127" target="_blank" rel="noopener">네이버 지도</a> ·
+                  <a href="http://place.map.kakao.com/1919148000" target="_blank" rel="noopener">카카오맵</a>
+                  <small>좌표 35.21990, 128.68292</small>
+                </dd>
+                <dt>인스타그램</dt>
+                <dd><a href="https://www.instagram.com/nu.atique" target="_blank" rel="noopener">@nu.atique</a></dd>
+              </dl>
+              <div class="info-actions">
+                <a class="btn btn-dark" href="https://m.booking.naver.com/booking/13/bizes/285470" target="_blank" rel="noopener">네이버 예약하기</a>
+                <a class="btn btn-line" href="https://map.naver.com/p/entry/place/38668127" target="_blank" rel="noopener">네이버 지도로 보기</a>
+              </div>
             </div>
-          </div>
-          <div class="map-card">
-            <iframe src="https://www.openstreetmap.org/export/embed.html?bbox=128.6769%2C35.2170%2C128.6889%2C35.2228&amp;layer=mapnik&amp;marker=35.21990%2C128.68292" title="누아티크 상남 위치 지도 (경상남도 창원시 성산구 단정로 22)" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
-            <div class="map-links">
-              <a href="https://map.naver.com/p/entry/place/38668127" target="_blank" rel="noopener">네이버 지도에서 크게 보기</a>
-              <a href="http://place.map.kakao.com/1919148000" target="_blank" rel="noopener">카카오맵에서 보기</a>
+            <div class="location-map">
+              <div class="map-frame">
+                <iframe src="https://www.openstreetmap.org/export/embed.html?bbox=128.6769%2C35.2170%2C128.6889%2C35.2228&amp;layer=mapnik&amp;marker=35.21990%2C128.68292" title="누아티크 상남 위치 지도 (경상남도 창원시 성산구 단정로 22)" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+              </div>
+              <div class="map-links">
+                <a href="https://map.naver.com/p/entry/place/38668127" target="_blank" rel="noopener">네이버 지도에서 크게 보기</a>
+                <a href="http://place.map.kakao.com/1919148000" target="_blank" rel="noopener">카카오맵에서 보기</a>
+              </div>
             </div>
           </div>
         </div>
       </div>
     </section>
 
-    <section id="faq" aria-labelledby="faq-title">
-      <div class="wrap">
-        <div class="section-head">
-          <span class="label">FAQ</span>
+    <section class="section" id="faq" aria-labelledby="faq-title">
+      <div class="wrap layout">
+        <header class="section-head">
+          <span class="section-num" aria-hidden="true">06</span>
+          <span class="section-label">FAQ</span>
           <h2 id="faq-title">자주 묻는 질문</h2>
           <p>누아티크 상남을 처음 찾으시는 분들이 자주 궁금해하시는 내용을 정리했습니다.</p>
+        </header>
+        <div class="section-content">
+          <div class="faq-list">
+            <div class="faq-item">
+              <span class="faq-num" aria-hidden="true">01</span>
+              <div class="faq-body">
+                <h3 class="faq-q">누아티크 상남은 어디에 있나요?</h3>
+                <p class="faq-a">경상남도 창원시 성산구 단정로 22 더센텀 3층(상남동 맥도날드 건물 3층)에 있습니다. 좌표는 위도 35.21990, 경도 128.68292입니다.</p>
+              </div>
+            </div>
+            <div class="faq-item">
+              <span class="faq-num" aria-hidden="true">02</span>
+              <div class="faq-body">
+                <h3 class="faq-q">영업시간은 어떻게 되나요?</h3>
+                <p class="faq-a">매일 오전 10:30 ~ 오후 8:30 (월~일) 영업합니다.</p>
+              </div>
+            </div>
+            <div class="faq-item">
+              <span class="faq-num" aria-hidden="true">03</span>
+              <div class="faq-body">
+                <h3 class="faq-q">예약은 어떻게 하나요?</h3>
+                <p class="faq-a">네이버 예약(https://m.booking.naver.com/booking/13/bizes/285470)에서 디자이너별 예약 가능 일정을 확인하고 예약하실 수 있습니다. 전화(055-287-0888)로도 문의하실 수 있습니다.</p>
+              </div>
+            </div>
+            <div class="faq-item">
+              <span class="faq-num" aria-hidden="true">04</span>
+              <div class="faq-body">
+                <h3 class="faq-q">1:1 단독시술인가요?</h3>
+                <p class="faq-a">네. 첫 상담부터 샴푸, 커트, 펌, 염색, 마지막 스타일링까지 10년 이상의 경력을 가진 담당 디자이너가 직접 진행하는 1:1 단독시술입니다. 인턴이나 다른 스태프에게 시술을 맡기지 않습니다.</p>
+              </div>
+            </div>
+            <div class="faq-item">
+              <span class="faq-num" aria-hidden="true">05</span>
+              <div class="faq-body">
+                <h3 class="faq-q">주차장이 있나요?</h3>
+                <p class="faq-a">네. 건물 내 지하 대형 무료 주차장을 이용하실 수 있으며, 장애인 주차구역이 있습니다.</p>
+              </div>
+            </div>
+            <div class="faq-item">
+              <span class="faq-num" aria-hidden="true">06</span>
+              <div class="faq-body">
+                <h3 class="faq-q">회원권 가입을 강요하나요?</h3>
+                <p class="faq-a">아니요. 불필요한 시술이나 회원권 가입을 강요하지 않으며, 회원권 가입 여부와 관계없이 모든 고객님께 정성을 다합니다.</p>
+              </div>
+            </div>
+            <div class="faq-item">
+              <span class="faq-num" aria-hidden="true">07</span>
+              <div class="faq-body">
+                <h3 class="faq-q">대표 시술 메뉴와 가격은 어떻게 되나요?</h3>
+                <p class="faq-a">남자 트랜디컷 20,000원, 여자 트랜디컷 28,000원, 남성 트랜디펌 74,000원, 여성 셋팅펌 120,000원, 남성 볼륨매직 130,000원, 여성 볼륨매직 120,000원, 남성 염색 60,000원, 여성 염색 95,000원, 뿌리염색 60,000원, 모발 클리닉 60,000원, 프리미엄 모발 클리닉 100,000원입니다.</p>
+              </div>
+            </div>
+            <div class="faq-item">
+              <span class="faq-num" aria-hidden="true">08</span>
+              <div class="faq-body">
+                <h3 class="faq-q">디자이너는 누가 있나요?</h3>
+                <p class="faq-a">화경 대표원장, 지영 점장, 다솜 수석실장, 시아 실장, 서희 실장이 있습니다. 디자이너별 개별 예약 시스템을 운영하고 있습니다.</p>
+              </div>
+            </div>
+            <div class="faq-item">
+              <span class="faq-num" aria-hidden="true">09</span>
+              <div class="faq-body">
+                <h3 class="faq-q">반려동물과 함께 방문할 수 있나요?</h3>
+                <p class="faq-a">네. 반려동물 동반이 가능하며, 리드줄은 필수입니다.</p>
+              </div>
+            </div>
+            <div class="faq-item">
+              <span class="faq-num" aria-hidden="true">10</span>
+              <div class="faq-body">
+                <h3 class="faq-q">휠체어 접근이 가능한가요?</h3>
+                <p class="faq-a">네. 출입구에 휠체어 이용이 가능하며, 장애인 주차구역이 마련되어 있습니다.</p>
+              </div>
+            </div>
+            <div class="faq-item">
+              <span class="faq-num" aria-hidden="true">11</span>
+              <div class="faq-body">
+                <h3 class="faq-q">무선 인터넷을 사용할 수 있나요?</h3>
+                <p class="faq-a">네. 매장 내에서 무선 인터넷을 이용하실 수 있습니다.</p>
+              </div>
+            </div>
+          </div>
         </div>
-        <div class="faq-list">
-          <div class="faq-item">
-            <h3 class="faq-q">누아티크 상남은 어디에 있나요?</h3>
-            <p class="faq-a">경상남도 창원시 성산구 단정로 22 더센텀 3층(상남동 맥도날드 건물 3층)에 있습니다. 좌표는 위도 35.21990, 경도 128.68292입니다.</p>
-          </div>
-          <div class="faq-item">
-            <h3 class="faq-q">영업시간은 어떻게 되나요?</h3>
-            <p class="faq-a">매일 오전 10:30 ~ 오후 8:30 (월~일) 영업합니다.</p>
-          </div>
-          <div class="faq-item">
-            <h3 class="faq-q">예약은 어떻게 하나요?</h3>
-            <p class="faq-a">네이버 예약(https://m.booking.naver.com/booking/13/bizes/285470)에서 디자이너별 예약 가능 일정을 확인하고 예약하실 수 있습니다. 전화(055-287-0888)로도 문의하실 수 있습니다.</p>
-          </div>
-          <div class="faq-item">
-            <h3 class="faq-q">1:1 단독시술인가요?</h3>
-            <p class="faq-a">네. 첫 상담부터 샴푸, 커트, 펌, 염색, 마지막 스타일링까지 10년 이상의 경력을 가진 담당 디자이너가 직접 진행하는 1:1 단독시술입니다. 인턴이나 다른 스태프에게 시술을 맡기지 않습니다.</p>
-          </div>
-          <div class="faq-item">
-            <h3 class="faq-q">주차장이 있나요?</h3>
-            <p class="faq-a">네. 건물 내 지하 대형 무료 주차장을 이용하실 수 있으며, 장애인 주차구역이 있습니다.</p>
-          </div>
-          <div class="faq-item">
-            <h3 class="faq-q">회원권 가입을 강요하나요?</h3>
-            <p class="faq-a">아니요. 불필요한 시술이나 회원권 가입을 강요하지 않으며, 회원권 가입 여부와 관계없이 모든 고객님께 정성을 다합니다.</p>
-          </div>
-          <div class="faq-item">
-            <h3 class="faq-q">대표 시술 메뉴와 가격은 어떻게 되나요?</h3>
-            <p class="faq-a">남자 트랜디컷 20,000원, 여자 트랜디컷 28,000원, 남성 트랜디펌 74,000원, 여성 셋팅펌 120,000원, 남성 볼륨매직 130,000원, 여성 볼륨매직 120,000원, 남성 염색 60,000원, 여성 염색 95,000원, 뿌리염색 60,000원, 모발 클리닉 60,000원, 프리미엄 모발 클리닉 100,000원입니다.</p>
-          </div>
-          <div class="faq-item">
-            <h3 class="faq-q">디자이너는 누가 있나요?</h3>
-            <p class="faq-a">화경 대표원장, 지영 점장, 다솜 수석실장, 시아 실장, 서희 실장이 있습니다. 디자이너별 개별 예약 시스템을 운영하고 있습니다.</p>
-          </div>
-          <div class="faq-item">
-            <h3 class="faq-q">반려동물과 함께 방문할 수 있나요?</h3>
-            <p class="faq-a">네. 반려동물 동반이 가능하며, 리드줄은 필수입니다.</p>
-          </div>
-          <div class="faq-item">
-            <h3 class="faq-q">휠체어 접근이 가능한가요?</h3>
-            <p class="faq-a">네. 출입구에 휠체어 이용이 가능하며, 장애인 주차구역이 마련되어 있습니다.</p>
-          </div>
-          <div class="faq-item">
-            <h3 class="faq-q">무선 인터넷을 사용할 수 있나요?</h3>
-            <p class="faq-a">네. 매장 내에서 무선 인터넷을 이용하실 수 있습니다.</p>
-          </div>
-        </div>
+      </div>
+    </section>
 
-        <div class="cta-band">
-          <h2>지금 바로 예약해 보세요</h2>
+    <section class="cta" aria-labelledby="cta-title">
+      <div class="wrap cta-inner">
+        <div>
+          <span class="cta-label">Reservation</span>
+          <h2 id="cta-title">지금 바로 예약해 보세요</h2>
           <p>네이버 예약에서 디자이너별 예약 가능 일정을 확인하실 수 있습니다.</p>
-          <div class="cta-actions">
-            <a class="btn btn-primary" href="https://m.booking.naver.com/booking/13/bizes/285470" target="_blank" rel="noopener">네이버 예약하기</a>
-            <a class="btn btn-outline" href="tel:+82552870888">전화 055-287-0888</a>
-          </div>
+        </div>
+        <div class="cta-actions">
+          <a class="btn btn-light btn-lg" href="https://m.booking.naver.com/booking/13/bizes/285470" target="_blank" rel="noopener">네이버 예약하기</a>
+          <a class="btn btn-ghost-light btn-lg" href="tel:+82552870888">전화 055-287-0888</a>
         </div>
       </div>
     </section>
   </main>
 
   <footer class="site-footer">
-    <div class="wrap footer-inner">
-      <div>
-        <strong>Nu:ATIQUE 누아티크</strong><br>
-        경상남도 창원시 성산구 단정로 22 더센텀 3층<br>
-        전화 <a href="tel:+82552870888">055-287-0888</a> · 매일 10:30 – 20:30
+    <div class="wrap">
+      <div class="footer-grid">
+        <div>
+          <div class="footer-brand">Nu:ATIQUE 누아티크</div>
+          <div class="footer-info">
+            경상남도 창원시 성산구 단정로 22 더센텀 3층<br>
+            전화 <a href="tel:+82552870888">055-287-0888</a> · 매일 10:30 – 20:30
+          </div>
+        </div>
+        <div class="footer-links">
+          <a href="https://m.booking.naver.com/booking/13/bizes/285470" target="_blank" rel="noopener">네이버 예약</a>
+          <a href="https://map.naver.com/p/entry/place/38668127" target="_blank" rel="noopener">네이버 지도</a>
+          <a href="http://place.map.kakao.com/1919148000" target="_blank" rel="noopener">카카오맵</a>
+          <a href="https://www.instagram.com/nu.atique" target="_blank" rel="noopener">인스타그램</a>
+        </div>
       </div>
-      <div class="footer-links">
-        <a href="https://m.booking.naver.com/booking/13/bizes/285470" target="_blank" rel="noopener">네이버 예약</a>
-        <a href="https://map.naver.com/p/entry/place/38668127" target="_blank" rel="noopener">네이버 지도</a>
-        <a href="http://place.map.kakao.com/1919148000" target="_blank" rel="noopener">카카오맵</a>
-        <a href="https://www.instagram.com/nu.atique" target="_blank" rel="noopener">인스타그램</a>
+      <div class="footer-copy">
+        <span>© 2026 Nu:ATIQUE 누아티크. All rights reserved.</span>
+        <span>창원 상남동 · 1:1 단독시술 프리미엄 헤어 스튜디오</span>
       </div>
     </div>
-    <div class="wrap" style="margin-top:18px; font-size:0.82rem;">© 2026 Nu:ATIQUE 누아티크. All rights reserved.</div>
   </footer>
 </body>
 </html>
