@@ -108,33 +108,6 @@
       ]
     }
   },
-  "employee": [
-    {
-      "@type": "Person",
-      "name": "화경",
-      "jobTitle": "대표원장"
-    },
-    {
-      "@type": "Person",
-      "name": "지영",
-      "jobTitle": "점장"
-    },
-    {
-      "@type": "Person",
-      "name": "다솜",
-      "jobTitle": "수석실장"
-    },
-    {
-      "@type": "Person",
-      "name": "시아",
-      "jobTitle": "실장"
-    },
-    {
-      "@type": "Person",
-      "name": "서희",
-      "jobTitle": "실장"
-    }
-  ],
   "hasOfferCatalog": {
     "@type": "OfferCatalog",
     "name": "대표 시술 메뉴",
@@ -343,14 +316,6 @@
       "acceptedAnswer": {
         "@type": "Answer",
         "text": "남자 트랜디컷 20,000원, 여자 트랜디컷 28,000원, 남성 트랜디펌 74,000원, 여성 셋팅펌 120,000원, 남성 볼륨매직 130,000원, 여성 볼륨매직 120,000원, 남성 염색 60,000원, 여성 염색 95,000원, 뿌리염색 60,000원, 모발 클리닉 60,000원, 프리미엄 모발 클리닉 100,000원입니다."
-      }
-    },
-    {
-      "@type": "Question",
-      "name": "디자이너는 누가 있나요?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "화경 대표원장, 지영 점장, 다솜 수석실장, 시아 실장, 서희 실장이 있습니다. 디자이너별 개별 예약 시스템을 운영하고 있습니다."
       }
     },
     {
@@ -614,21 +579,6 @@
     table.menu tbody tr:hover { background: rgba(20, 20, 19, 0.025); }
     .price-note { margin: 20px 0 0; font-size: 0.8rem; line-height: 1.8; color: var(--muted); word-break: keep-all; }
 
-    /* Designers */
-    .designer-grid {
-      list-style: none; margin: 0; padding: 0;
-      display: grid; grid-template-columns: repeat(5, minmax(0, 1fr));
-      column-gap: clamp(14px, 2vw, 28px); row-gap: 0;
-    }
-    .designer-item { min-width: 0; border-top: 1px solid var(--line-strong); padding: 18px 0 30px; }
-    .designer-item .num { display: block; font-family: var(--latin); font-size: 0.9rem; letter-spacing: 0.1em; color: var(--muted); line-height: 1; }
-    .designer-item strong {
-      display: block; margin-top: clamp(30px, 4vw, 56px);
-      font-family: var(--serif); font-weight: 500; font-size: clamp(1.5rem, 2.2vw, 1.95rem);
-      line-height: 1.2; letter-spacing: -0.02em; color: var(--ink);
-    }
-    .designer-item .role { display: block; margin-top: 10px; font-size: 0.72rem; letter-spacing: 0.18em; color: var(--muted); }
-
     /* Amenities */
     .amenity-list {
       list-style: none; margin: 0; padding: 0;
@@ -717,7 +667,6 @@
       .facts-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
       .fact:first-child { padding-left: clamp(14px, 2vw, 26px); }
       .fact:last-child { padding-right: clamp(14px, 2vw, 26px); }
-      .designer-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
       .location-grid { grid-template-columns: 1fr; }
       .cta-inner { grid-template-columns: 1fr; align-items: start; }
     }
@@ -738,7 +687,6 @@
       .facts-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
       .fact:first-child { padding-left: clamp(14px, 2vw, 26px); }
       .fact:last-child { grid-column: 1 / -1; padding-right: clamp(14px, 2vw, 26px); }
-      .designer-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 18px; }
       .amenity-list { grid-template-columns: 1fr; }
       .info-list { grid-template-columns: 84px minmax(0, 1fr); }
       .info-list dt { font-size: 0.66rem; letter-spacing: 0.08em; padding-top: 17px; }
@@ -770,7 +718,6 @@
         <ul>
           <li><a href="#about">소개</a></li>
           <li><a href="#price">시술·가격</a></li>
-          <li><a href="#designers">디자이너</a></li>
           <li><a href="#amenities">이용 안내</a></li>
           <li><a href="#location">오시는 길</a></li>
           <li><a href="#faq">FAQ</a></li>
@@ -906,30 +853,10 @@
       </div>
     </section>
 
-    <section class="section" id="designers" aria-labelledby="designers-title">
-      <div class="wrap layout">
-        <header class="section-head">
-          <span class="section-num" aria-hidden="true">03</span>
-          <span class="section-label">Designers</span>
-          <h2 id="designers-title">디자이너</h2>
-          <p>모든 시술은 담당 디자이너가 처음부터 끝까지 직접 진행하는 1:1 단독시술입니다.</p>
-        </header>
-        <div class="section-content">
-          <ul class="designer-grid" aria-label="누아티크 디자이너 목록">
-            <li class="designer-item"><span class="num" aria-hidden="true">01</span><strong>화경</strong><span class="role">대표원장</span></li>
-            <li class="designer-item"><span class="num" aria-hidden="true">02</span><strong>지영</strong><span class="role">점장</span></li>
-            <li class="designer-item"><span class="num" aria-hidden="true">03</span><strong>다솜</strong><span class="role">수석실장</span></li>
-            <li class="designer-item"><span class="num" aria-hidden="true">04</span><strong>시아</strong><span class="role">실장</span></li>
-            <li class="designer-item"><span class="num" aria-hidden="true">05</span><strong>서희</strong><span class="role">실장</span></li>
-          </ul>
-        </div>
-      </div>
-    </section>
-
     <section class="section" id="amenities" aria-labelledby="amenities-title">
       <div class="wrap layout">
         <header class="section-head">
-          <span class="section-num" aria-hidden="true">04</span>
+          <span class="section-num" aria-hidden="true">03</span>
           <span class="section-label">Information</span>
           <h2 id="amenities-title">편의시설 및 이용 안내</h2>
           <p>편안한 방문을 위해 아래 편의시설을 제공합니다.</p>
@@ -952,7 +879,7 @@
     <section class="section" id="location" aria-labelledby="location-title">
       <div class="wrap layout">
         <header class="section-head">
-          <span class="section-num" aria-hidden="true">05</span>
+          <span class="section-num" aria-hidden="true">04</span>
           <span class="section-label">Location &amp; Hours</span>
           <h2 id="location-title">오시는 길 · 영업시간</h2>
           <p>창원 상남동 맥도날드 건물 3층, 더센텀에 위치하고 있습니다.</p>
@@ -1000,7 +927,7 @@
     <section class="section" id="faq" aria-labelledby="faq-title">
       <div class="wrap layout">
         <header class="section-head">
-          <span class="section-num" aria-hidden="true">06</span>
+          <span class="section-num" aria-hidden="true">05</span>
           <span class="section-label">FAQ</span>
           <h2 id="faq-title">자주 묻는 질문</h2>
           <p>누아티크를 처음 찾으시는 분들이 자주 궁금해하시는 내용을 정리했습니다.</p>
@@ -1059,26 +986,19 @@
             <div class="faq-item">
               <span class="faq-num" aria-hidden="true">08</span>
               <div class="faq-body">
-                <h3 class="faq-q">디자이너는 누가 있나요?</h3>
-                <p class="faq-a">화경 대표원장, 지영 점장, 다솜 수석실장, 시아 실장, 서희 실장이 있습니다. 디자이너별 개별 예약 시스템을 운영하고 있습니다.</p>
-              </div>
-            </div>
-            <div class="faq-item">
-              <span class="faq-num" aria-hidden="true">09</span>
-              <div class="faq-body">
                 <h3 class="faq-q">반려동물과 함께 방문할 수 있나요?</h3>
                 <p class="faq-a">네. 반려동물 동반이 가능하며, 리드줄은 필수입니다.</p>
               </div>
             </div>
             <div class="faq-item">
-              <span class="faq-num" aria-hidden="true">10</span>
+              <span class="faq-num" aria-hidden="true">09</span>
               <div class="faq-body">
                 <h3 class="faq-q">휠체어 접근이 가능한가요?</h3>
                 <p class="faq-a">네. 출입구에 휠체어 이용이 가능하며, 장애인 주차구역이 마련되어 있습니다.</p>
               </div>
             </div>
             <div class="faq-item">
-              <span class="faq-num" aria-hidden="true">11</span>
+              <span class="faq-num" aria-hidden="true">10</span>
               <div class="faq-body">
                 <h3 class="faq-q">무선 인터넷을 사용할 수 있나요?</h3>
                 <p class="faq-a">네. 매장 내에서 무선 인터넷을 이용하실 수 있습니다.</p>
