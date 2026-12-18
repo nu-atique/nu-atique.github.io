@@ -1,4 +1,4 @@
-# Nu:ATIQUE 누아티크 상남 — https://jooddo.github.io/
+# Nu:ATIQUE 누아티크 — https://jooddo.github.io/
 # 검색 엔진 및 AI 검색 봇을 모두 허용합니다.
 
 User-agent: *
