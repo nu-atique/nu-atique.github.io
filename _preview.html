@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8"><title>preview</title>
+<style>
+  html,body{margin:0;padding:0;background:#8f877c;overflow:hidden}
+  .frame{position:absolute;top:0;overflow:hidden;background:#F5EFE6}
+  #desk-wrap{left:0;width:1280px;height:880px}
+  #mob-wrap{left:1310px;width:390px;height:844px}
+  .frame iframe{display:block;border:0;height:100%;width:100%}
+</style></head>
+<body>
+<div class="frame" id="desk-wrap"><iframe id="desk" title="desktop 1280"></iframe></div>
+<div class="frame" id="mob-wrap"><iframe id="mob" title="mobile 390"></iframe></div>
+<script>
+  var p = new URLSearchParams(location.search);
+  var cb = p.get('cb') || '1';
+  document.getElementById('desk').src = 'https://jooddo.github.io/?v=5&cb=d' + cb + (p.get('d') || '');
+  document.getElementById('mob').src = 'https://jooddo.github.io/?v=5&cb=m' + cb + (p.get('m') || '');
+</script>
+</body></html>
